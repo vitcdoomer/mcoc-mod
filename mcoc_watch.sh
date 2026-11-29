@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # ============================================================
-# mcoc_watch.sh v2 —— 单实例注入守护
+# mcoc_watch.sh v2.1 —— 单实例注入守护（含锁自愈）
 #
 # 修复 v1 的三个致命问题：
 #  1) 允许多份同时运行 → 对同一进程并发 frida 注入 → 第二个 agent 覆写第一个
@@ -45,7 +45,7 @@ echo "$SELF" > "$LOCK/pid"
 trap 'rm -rf "$LOCK"' EXIT INT TERM HUP
 
 echo -1000 > /proc/self/oom_score_adj 2>/dev/null
-log "watcher start pid=$SELF (v2, single-instance)"
+log "watcher start pid=$SELF (v2.1, single-instance)"
 
 while true; do
   PID=$(pidof $PKG)
@@ -97,6 +97,19 @@ while true; do
     rm -f "$MARK"
     log "inject FAILED pid=$PID rc=$RC, retry in 5s"
     sleep 5
+  fi
+
+  # 锁自愈：锁目录被外部删掉（例如手工 rm -rf）就重新占住，
+  # 被别人抢走就主动退出，避免两份 watcher 同时注入
+  if [ ! -d "$LOCK" ]; then
+    mkdir "$LOCK" 2>/dev/null && echo "$SELF" > "$LOCK/pid" && log "lock re-created pid=$SELF"
+  else
+    CUR=$(cat "$LOCK/pid" 2>/dev/null)
+    if [ -n "$CUR" ] && [ "$CUR" != "$SELF" ] && kill -0 "$CUR" 2>/dev/null; then
+      log "lost lock to $CUR, exit pid=$SELF"
+      trap - EXIT INT TERM HUP
+      exit 0
+    fi
   fi
 
   sleep 2

@@ -2,5 +2,11 @@
   "version": 2,
   "updated": "2026-11-29",
   "notes": "v2：偏移自愈（按 UltimateControls 类型解析，不再硬编码 1432）；重复 hook 保护（修复同一进程双注入导致的 SIGILL 闪退/黑屏）；默认倍率改回 1.0；移除 mod APK 死代码",
-  "script": "mcoc_menu.js"
+  "script": "mcoc_menu.js",
+  "watcher": "mcoc_watch.sh",
+  "apkName": "MCOC-helper-v2.apk",
+  "apkVersion": "2.1",
+  "apkSize": 34698283,
+  "apkSha256": "f8258d598e5a4d2bb0a2ada3c9db5591dca52fb1679359b09e2f23c6dbe6656c",
+  "apkRelease": "https://github.com/vitcdoomer/mcoc-mod/releases/latest"
 }
