@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updated": "2026-11-27",
-  "notes": "初始版本：攻击 xN / 受伤 ÷N，按 Controls 字段区分敌我",
+  "version": 2,
+  "updated": "2026-11-29",
+  "notes": "v2：偏移自愈（按 UltimateControls 类型解析，不再硬编码 1432）；重复 hook 保护（修复同一进程双注入导致的 SIGILL 闪退/黑屏）；默认倍率改回 1.0；移除 mod APK 死代码",
   "script": "mcoc_menu.js"
 }
