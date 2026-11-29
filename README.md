@@ -6,7 +6,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| **[MCOC-helper-v2.apk](https://github.com/vitcdoomer/mcoc-mod/releases/latest)** | 一键包（33.09 MB），含 frida-inject + hook 脚本 + 注入守护 |
+| **[MCOC-helper-v2.2.apk](https://github.com/vitcdoomer/mcoc-mod/releases/latest)** | 一键包（33.09 MB），含 frida-inject + hook 脚本 + 注入守护 |
 | `version.json` | 版本号 + 更新说明（客户端只比对 `version` 整数） |
 | `mcoc_menu.js` | 注入脚本（Frida，设备端 `/data/local/tmp/mcoc_menu.js`） |
 | `mcoc_watch.sh` | 注入守护（设备端 `/data/local/tmp/mcoc_watch.sh`） |
@@ -21,11 +21,18 @@ https://raw.githubusercontent.com/vitcdoomer/mcoc-mod/main/
 ## 安装
 
 1. 手机已 root（Magisk / KernelSU / APatch 均可），arm64-v8a，Android 10+
-2. 安装 `MCOC-helper-v2.apk` → 授权悬浮窗 → 点「开始安装」
+2. 安装 `MCOC-helper-v2.2.apk` → 授权悬浮窗 → 点「开始安装」
 3. 打开游戏，左上角出现 `M` 悬浮球即生效；点球展开倍率面板（0.1 步进）
 
 ## 更新记录
 
+**v2.2 — 2026-11-29**
+
+- **悬浮窗自动恢复**：覆盖安装会杀掉进程（`exit-info` 里 `reason=16 (PACKAGE UPDATED)`），
+  前台服务跟着没了、悬浮球消失。现在 `BootReceiver` 同时监听
+  `ACTION_MY_PACKAGE_REPLACED`，装完包自己把服务拉起来；打开 App 也会自动拉起（`autoStartOverlay`）。
+- **App 侧改用常驻 su 会话**：之前每 30 秒起一个 `su -c`，Magisk 会反复弹授权提示；
+  现在只开一个 `su` 管道，每 30 秒往里写一条幂等命令，授权只弹一次。
 **v2.1 — 2026-11-29**
 
 - `mcoc_watch.sh` 增加**锁自愈**：锁目录被外部删除时自动重建；锁被其他实例持有时主动退出。

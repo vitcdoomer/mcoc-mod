@@ -103,6 +103,22 @@ public class MainActivity extends Activity {
 
         setContentView(root);
         refreshStatus();
+        autoStartOverlay();
+    }
+
+    /**
+     * 依赖已就位且悬浮窗已授权时，打开 App 就把悬浮面板拉起来。
+     * 覆盖安装会杀掉进程（exit reason=16 PACKAGE UPDATED），前台服务跟着没，
+     * 浮窗就消失了 —— 这条保证用户点一下图标就能把它找回来。
+     */
+    private void autoStartOverlay() {
+        try {
+            boolean installed = new File(TMP + "/frida-inject").exists();
+            if (installed && Settings.canDrawOverlays(this)) {
+                startForegroundService(new Intent(this, FloatService.class));
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     private Button mkBtn(String text, View.OnClickListener l) {

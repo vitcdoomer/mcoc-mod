@@ -14,7 +14,8 @@ public class BootReceiver extends BroadcastReceiver {
     public void onReceive(Context ctx, Intent intent) {
         String a = intent == null ? null : intent.getAction();
         if (!Intent.ACTION_BOOT_COMPLETED.equals(a)
-                && !"android.intent.action.QUICKBOOT_POWERON".equals(a)) return;
+                && !"android.intent.action.QUICKBOOT_POWERON".equals(a)
+                && !Intent.ACTION_MY_PACKAGE_REPLACED.equals(a)) return;
         try {
             Intent i = new Intent(ctx, FloatService.class);
             if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i);

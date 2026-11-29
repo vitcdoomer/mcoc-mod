@@ -109,13 +109,34 @@ public class FloatService extends Service {
         watchHandler.post(watchTick);
     }
 
+    private Process suProc;
+    private java.io.OutputStream suOut;
+    private boolean suToastShown = false;
+
     private void ensureWatcher() {
         try {
-            Runtime.getRuntime().exec(new String[] {
-                    "su", "-c", "nohup sh " + TMP_WATCH + " >/dev/null 2>&1 &" });
+            if (suOut == null) {
+                suProc = Runtime.getRuntime().exec("su");
+                suOut = suProc.getOutputStream();
+            }
+            // 幂等：脚本自己用 mkdir 锁保证只有一个实例，多写几次无害
+            suOut.write(("nohup sh " + TMP_WATCH + " >/dev/null 2>&1 &\n").getBytes("UTF-8"));
+            suOut.flush();
         } catch (Exception e) {
-            Toast.makeText(this, "注入守护启动失败(需要 root): " + e.getMessage(), Toast.LENGTH_LONG).show();
+            // 会话死了就丢掉，下一轮重开（重开会触发一次 Magisk 授权，属正常）
+            closeSu();
+            if (!suToastShown) {
+                suToastShown = true;
+                Toast.makeText(this, "注入守护需要 root：" + e.getMessage(), Toast.LENGTH_LONG).show();
+            }
         }
+    }
+
+    private void closeSu() {
+        try { if (suOut != null) suOut.close(); } catch (Exception ignored) {}
+        try { if (suProc != null) suProc.destroy(); } catch (Exception ignored) {}
+        suOut = null;
+        suProc = null;
     }
 
     /** 启动时把上次保存的倍率读回来，避免每次重启 App 都掉回 1.0 */
@@ -374,6 +395,7 @@ public class FloatService extends Service {
     public void onDestroy() {
         super.onDestroy();
         try { watchHandler.removeCallbacks(watchTick); } catch (Exception e) {}
+        closeSu();
         try { if (root != null) wm.removeView(root); } catch (Exception e) {}
     }
 }
