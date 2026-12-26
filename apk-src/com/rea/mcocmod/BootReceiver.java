@@ -17,6 +17,8 @@ public class BootReceiver extends BroadcastReceiver {
                 && !"android.intent.action.QUICKBOOT_POWERON".equals(a)
                 && !Intent.ACTION_MY_PACKAGE_REPLACED.equals(a)) return;
         try {
+            // 用户关闭面板后写下的标记：不再被开机广播/覆盖安装自动拉起
+            if (ctx.getSharedPreferences("mcoc_prefs", Context.MODE_PRIVATE).getBoolean("closed_by_user", false)) return;
             Intent i = new Intent(ctx, FloatService.class);
             if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i);
             else ctx.startService(i);
