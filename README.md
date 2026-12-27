@@ -6,9 +6,9 @@
 
 | 文件 | 说明 |
 |---|---|
-| **[MCOC-helper-v3.1.5.apk](https://github.com/vitcdoomer/mcoc-mod/releases/latest)** | 一键包（33.17 MB）：含 frida-inject + hook 脚本 v3.4 + 注入守护 + 激活码 |
-| `version.json` | 版本号 + 更新说明（客户端只比对 `version` 整数，当前 34） |
-| `mcoc_menu.js` | 注入脚本（Frida，设备端 `/data/local/tmp/mcoc_menu.js`，v3.4） |
+| **[MCOC-helper-v3.1.6.apk](https://github.com/vitcdoomer/mcoc-mod/releases/latest)** | 一键包（33.17 MB）：含 frida-inject + hook 脚本 v3.6 + 注入守护 + 激活码 |
+| `version.json` | 版本号 + 更新说明（客户端只比对 `version` 整数，当前 36） |
+| `mcoc_menu.js` | 注入脚本（Frida，设备端 `/data/local/tmp/mcoc_menu.js`，v3.6） |
 | `mcoc_watch.sh` | 注入守护（设备端 `/data/local/tmp/mcoc_watch.sh`） |
 | `apk-src/` | 一键包源码（Java + Manifest），可用 `tools/build_apk.ps1` 重打包 |
 
@@ -21,18 +21,23 @@ https://raw.githubusercontent.com/vitcdoomer/mcoc-mod/main/
 ## 安装（v3.0.0 起）
 
 1. 手机已 root（Magisk / KernelSU / APatch 均可，只要 `su` 可用），arm64-v8a，Android 10+
-2. 安装 `MCOC-helper-v3.1.5.apk`
+2. 安装 `MCOC-helper-v3.1.6.apk`
 3. 打开 App，在输入框填**激活码**，点「激活」
    - 一码一机；有效期 = 首次激活 + N 天（服务端计算）
    - 激活后台与 JJC 共用：`https://d.vitcgpto.dpdns.org/zhuanan/`
    - 管理员后台：`https://d.vitcgpto.dpdns.org/zhuanan/admin`（生成时前缀建议填 `MC`）
-4. 点「一键修复 / 重新安装」：自动用 root 授予悬浮窗、加电池白名单、释放依赖、启动守护与悬浮面板
+4. 点「安装锤男辅助」：自动用 root 授予悬浮窗、加电池白名单、释放依赖、启动守护与悬浮面板
 5. 打开游戏，左上角出现 `M` 悬浮球即生效（默认倍率 1.0，点球展开调；自动攻击按钮：关 / 原生 / 触摸）
 
 > 未激活 / 过期 / 被作废时：守护不会启动，倍率强制归 1.0 且 auto=0 —— 面板仍可见但无效果。
 
 ## 更新记录
 
+**v3.1.6 — 2026-12-27**
+
+- **修复：关闭自动攻击后仍自动攻击**。根因：旧脚本关闭时只还原 `_debugAutoFightEnabled` 字节，从未关闭游戏自身的 AutoFight 状态。v3.6 在 auto 从 1 切到 0/2 时用同一组参数调用 `ToggleAutoFightActive(modes, mode, false)`，日志输出 `af-off3 ... exc:"0x0"`；实测关闭后敌人受击计数不再增长，角色停止自动攻击
+- APK 内置 hook 脚本升级到 **v3.6**（`HOOK_VERSION_INT=36`）；安装时若 `/data/local/tmp` 已有更新版本脚本则保留不覆盖；检查更新成功提示改为「重启游戏后生效」
+- 版本号 3.1.6 / versionCode 28
 **v3.0.0 — 2026-12-27**
 
 - **激活码**：接入 `License.java`，复用爪男竞技场的激活后台（`/api/activate`、`/api/check`）

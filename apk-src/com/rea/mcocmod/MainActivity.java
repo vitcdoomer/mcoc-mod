@@ -46,8 +46,8 @@ public class MainActivity extends Activity {
     private static final String VERSION_FILE = TMP + "/mcoc_version";
 
     /** 与远端 version.json 的 "version" 对齐（3.4 → 34） */
-    private static final int HOOK_VERSION_INT = 34;
-    private static final String APP_VERSION = "3.1.5";
+    private static final int HOOK_VERSION_INT = 36;
+    private static final String APP_VERSION = "3.1.6";
 
     private TextView status, licView;
     private EditText codeInput;
@@ -321,7 +321,10 @@ public class MainActivity extends Activity {
                     File sync = extract("sync_cfg.sh", "sync_cfg.sh");
 
                     sh("cp " + inj.getAbsolutePath() + " " + TMP + "/frida-inject");
-                    sh("cp " + js.getAbsolutePath() + " " + TMP + "/mcoc_menu.js");
+                    int prevVer = readLocalVersion();
+                    if (prevVer <= HOOK_VERSION_INT) {
+                        sh("cp " + js.getAbsolutePath() + " " + TMP + "/mcoc_menu.js");
+                    }
                     sh("cp " + watch.getAbsolutePath() + " " + TMP + "/mcoc_watch.sh");
                     sh("cp " + sync.getAbsolutePath() + " " + TMP + "/sync_cfg.sh");
                     sh("chmod 755 " + TMP + "/frida-inject " + TMP + "/mcoc_watch.sh " + TMP + "/sync_cfg.sh");
@@ -336,7 +339,7 @@ public class MainActivity extends Activity {
                     sh("rm -rf " + MODDIR + " 2>/dev/null; mv /data/adb/service.d/mcoc_sync.sh /data/adb/service.d/mcoc_sync.sh.disabled 2>/dev/null; true");
                     stopWatcher();
 
-                    writeLocalVersion(HOOK_VERSION_INT);
+                    if (prevVer <= HOOK_VERSION_INT) writeLocalVersion(HOOK_VERSION_INT);
 
                     log("2. 启动注入守护");
                     sh("nohup sh " + TMP + "/mcoc_watch.sh >/dev/null 2>&1 &");
@@ -393,7 +396,7 @@ public class MainActivity extends Activity {
                     sh("chmod 644 " + TMP + "/mcoc_menu.js");
                     writeLocalVersion(remote);
                     log("已更新到 v" + remote);
-                    log("点「安装锤男辅助」并重启游戏后生效");
+                    log("重启游戏后生效");
                 } catch (Exception e) {
                     log("更新失败（网络或校验错误）");
                 } finally {

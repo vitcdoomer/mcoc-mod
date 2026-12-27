@@ -25,7 +25,7 @@
  *
  * 配置：/data/local/tmp/mcoc_cfg.txt   "atk=5.0 def=3.0 auto=0"
  */
-const VERSION = "3.5"; // test version for online update
+const VERSION = "3.6";
 const CFG_CANDIDATES = [
   "/data/local/tmp/mcoc_cfg.txt",
   "/sdcard/Android/data/com.kabam.marvelbattle/files/mcoc_cfg.txt",
@@ -123,6 +123,23 @@ function applyAutoMode() {
       }
       afApplyToggle();          // 主动触发一次：不依赖游戏再次调用 IsAutoFightActive
     } else if (AF.applied && AF.inst && !AF.inst.isNull()) {
+      // 关闭原生自动战斗：启用时调用了 ToggleAutoFightActive(..., true) 打开了游戏自身的自动状态，
+      // 只还原 debug 字节并不会关掉它；这里再用同一组参数调 ToggleAutoFightActive(..., false)。
+      try {
+        if (AF.ton3 && AF.isoModes && !AF.isoModes.isNull() && AF.isoMode && !AF.isoMode.isNull()) {
+          AF.inToggle = true;
+          try {
+            var offSlot = Memory.alloc(1); offSlot.writeU8(0);
+            var offParams = Memory.alloc(Process.pointerSize * 3);
+            offParams.writePointer(AF.isoModes);
+            offParams.add(Process.pointerSize).writePointer(AF.isoMode);
+            offParams.add(Process.pointerSize * 2).writePointer(offSlot);
+            var offExc = Memory.alloc(Process.pointerSize); offExc.writePointer(ptr(0));
+            AF.F.runtime_invoke(AF.ton3.m, AF.inst, offParams, offExc);
+            LOG("af-off3", { key: AF.isoModes.toString() + "|" + AF.isoMode.toString(), exc: offExc.readPointer().toString() });
+          } finally { AF.inToggle = false; }
+        }
+      } catch (e) { LOG("af-off-err", { msg: String(e) }); }
       try { AF.inst.add(32).writeU8(AF.origDebug); } catch (e) {}
       AF.applied = false;
       AF.lastIsoKey = ""; AF.lastQuest = "";

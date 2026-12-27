@@ -1,12 +1,12 @@
 {
-  "version": 35,
+  "version": 36,
   "updated": "2026-12-27",
-  "notes": "v3.5 测试版：在线更新测试（仅脚本 VERSION 标记 3.4→3.5，功能同 v3.4）",
+  "notes": "v3.6 hook: 修复关闭自动攻击后仍自动攻击（关闭时调用 ToggleAutoFightActive(modes, mode, false)，日志 af-off3）；v3.4 已有偏移自愈/重复 hook 保护/自动战斗；客户端 v3.1.6: APK 内置 hook 升级到 v3.6、安装不覆盖已下载的更新脚本、更新提示改为重启游戏生效",
   "script": "mcoc_menu.js",
   "watcher": "mcoc_watch.sh",
-  "apkName": "MCOC-helper-v3.1.5.apk",
-  "apkVersion": "3.1.5",
+  "apkName": "MCOC-helper-v3.1.6.apk",
+  "apkVersion": "3.1.6",
   "apkSize": 34776110,
-  "apkSha256": "a770b475b0e71b508b2990708a15c2864a3af6f57d7e0ddc0b599c75836b1452",
+  "apkSha256": "80afb3a05b93ea0b2d807b65c9df727f405bba5437e22098f2a5dfac1997107a",
   "apkRelease": "https://github.com/vitcdoomer/mcoc-mod/releases/latest"
 }
