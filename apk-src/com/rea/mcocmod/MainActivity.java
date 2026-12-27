@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
 
     /** 与远端 version.json 的 "version" 对齐（3.4 → 34） */
     private static final int HOOK_VERSION_INT = 34;
-    private static final String APP_VERSION = "3.1.3";
+    private static final String APP_VERSION = "3.1.4";
 
     private TextView status, licView;
     private EditText codeInput;
@@ -111,7 +111,7 @@ public class MainActivity extends Activity {
         activateBtn.setTextSize(14);
         root.addView(activateBtn);
 
-        installBtn = mkBtn("一键安装（自动配置）", new View.OnClickListener() {
+        installBtn = mkBtn("安装锤男辅助", new View.OnClickListener() {
             public void onClick(View v) { if (!busy) doInstall(); }
         });
         root.addView(installBtn);
@@ -261,7 +261,6 @@ public class MainActivity extends Activity {
                     public void run() {
                         status.setText(st);
                         licView.setText(License.statusText(MainActivity.this));
-                        installBtn.setText(installed ? "一键修复 / 重新安装" : "一键安装（自动配置）");
                         installBtn.setEnabled(ok);
                         updateBtn.setEnabled(installed && licensed);
                         reinjectBtn.setEnabled(installed && licensed && hasRoot);
@@ -394,7 +393,7 @@ public class MainActivity extends Activity {
                     sh("chmod 644 " + TMP + "/mcoc_menu.js");
                     writeLocalVersion(remote);
                     log("已更新到 v" + remote);
-                    log("点「重新注入」让它立刻生效");
+                    log("点「安装锤男辅助」并重启游戏后生效");
                 } catch (Exception e) {
                     log("更新失败（网络或校验错误）");
                 } finally {
