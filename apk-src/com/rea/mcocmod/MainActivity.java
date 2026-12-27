@@ -47,9 +47,9 @@ public class MainActivity extends Activity {
 
     /** 与远端 version.json 的 "version" 对齐（3.4 → 34） */
     private static final int HOOK_VERSION_INT = 34;
-    private static final String APP_VERSION = "3.1.2";
+    private static final String APP_VERSION = "3.1.3";
 
-    private TextView status, verView, licView;
+    private TextView status, licView;
     private EditText codeInput;
     private Button installBtn, updateBtn, reinjectBtn, activateBtn;
     private TextView logView;
@@ -84,11 +84,6 @@ public class MainActivity extends Activity {
         status.setLineSpacing(2f, 1f);
         root.addView(status);
 
-        verView = new TextView(this);
-        verView.setTextSize(11);
-        verView.setTextColor(0xFF8A86A8);
-        verView.setPadding(0, 6, 0, 10);
-        root.addView(verView);
 
         licView = new TextView(this);
         licView.setTextSize(12);
@@ -260,13 +255,11 @@ public class MainActivity extends Activity {
                 sb.append("🎮 游戏：" + gameStr + "\n");
                 sb.append("📱 " + Build.MANUFACTURER + " " + Build.MODEL + " · Android " + Build.VERSION.RELEASE + " · " + abi);
                 final String st = sb.toString();
-                final String ver = "App v" + APP_VERSION + " · 内置脚本 v3.4 (" + HOOK_VERSION_INT + ")";
                 final boolean ok = hasRoot && licensed;
 
                 ui.post(new Runnable() {
                     public void run() {
                         status.setText(st);
-                        verView.setText(ver);
                         licView.setText(License.statusText(MainActivity.this));
                         installBtn.setText(installed ? "一键修复 / 重新安装" : "一键安装（自动配置）");
                         installBtn.setEnabled(ok);
