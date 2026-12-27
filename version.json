@@ -1,12 +1,12 @@
 {
   "version": 34,
   "updated": "2026-12-27",
-  "notes": "v3.4 hook: 自动战斗(原生/触摸)、偏移自愈、重复 hook 保护；客户端 v3.1.4: 按钮改名「安装锤男辅助」；更新提示改为安装后重启游戏生效",
+  "notes": "v3.4 hook: 自动战斗(原生/触摸)、偏移自愈、重复 hook 保护；客户端 v3.1.5: 隐藏「重新注入」按钮（安装锤男辅助已覆盖其作用）",
   "script": "mcoc_menu.js",
   "watcher": "mcoc_watch.sh",
-  "apkName": "MCOC-helper-v3.1.4.apk",
-  "apkVersion": "3.1.4",
-  "apkSize": 34776107,
-  "apkSha256": "3323c6137ca012f445d39f32b02f8a24f42e2d1e22494b5a10b58850885f888d",
+  "apkName": "MCOC-helper-v3.1.5.apk",
+  "apkVersion": "3.1.5",
+  "apkSize": 34776110,
+  "apkSha256": "a770b475b0e71b508b2990708a15c2864a3af6f57d7e0ddc0b599c75836b1452",
   "apkRelease": "https://github.com/vitcdoomer/mcoc-mod/releases/latest"
 }

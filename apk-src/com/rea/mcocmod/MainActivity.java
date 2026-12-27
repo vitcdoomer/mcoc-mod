@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
 
     /** 与远端 version.json 的 "version" 对齐（3.4 → 34） */
     private static final int HOOK_VERSION_INT = 34;
-    private static final String APP_VERSION = "3.1.4";
+    private static final String APP_VERSION = "3.1.5";
 
     private TextView status, licView;
     private EditText codeInput;
@@ -124,7 +124,7 @@ public class MainActivity extends Activity {
         reinjectBtn = mkBtn("重新注入", new View.OnClickListener() {
             public void onClick(View v) { if (!busy) reinject(); }
         });
-        root.addView(reinjectBtn);
+        reinjectBtn.setVisibility(View.GONE);  // 隐藏：安装锤男辅助已覆盖其作用
 
         logView = new TextView(this);
         logView.setTextSize(11);
