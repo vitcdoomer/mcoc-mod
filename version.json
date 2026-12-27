@@ -1,12 +1,12 @@
 {
   "version": 34,
   "updated": "2026-12-27",
-  "notes": "v3.4 hook: 自动战斗(原生/触摸)、偏移自愈(按 UltimateControls 类型解析，v60.0.0 实测 controls=1480)、重复 hook 保护；客户端 v3.0.1: 激活码(一码一机)、root 自动授予悬浮窗/电池白名单、移除 Magisk 模块依赖、安装日志精简为 5 步",
+  "notes": "v3.4 hook: 自动战斗(原生/触摸)、偏移自愈、重复 hook 保护；客户端 v3.1.0: 应用更名「锤男辅助」+ 雷神之锤图标；激活码、root 自动配置、5 步安装日志",
   "script": "mcoc_menu.js",
   "watcher": "mcoc_watch.sh",
-  "apkName": "MCOC-helper-v3.0.1.apk",
-  "apkVersion": "3.0.1",
-  "apkSize": 34710571,
-  "apkSha256": "07cee92f9a4327d2cada75145f0595cb6d10ec007c5f5a46bc83298f8f131efa",
+  "apkName": "MCOC-helper-v3.1.0.apk",
+  "apkVersion": "3.1.0",
+  "apkSize": 34776107,
+  "apkSha256": "2f947e2be558d12552a4fdbdf6666301238e43203491d3b86cb0fa6dbf492f5e",
   "apkRelease": "https://github.com/vitcdoomer/mcoc-mod/releases/latest"
 }

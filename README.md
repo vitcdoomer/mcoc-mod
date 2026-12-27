@@ -1,4 +1,4 @@
-# MCOC 辅助 · 更新源
+# 锤男辅助 · 更新源
 
 一键包从这里拉取最新脚本。
 
@@ -6,7 +6,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| **[MCOC-helper-v3.0.1.apk](https://github.com/vitcdoomer/mcoc-mod/releases/latest)** | 一键包（33.10 MB）：含 frida-inject + hook 脚本 v3.4 + 注入守护 + 激活码 |
+| **[MCOC-helper-v3.1.0.apk](https://github.com/vitcdoomer/mcoc-mod/releases/latest)** | 一键包（33.17 MB）：含 frida-inject + hook 脚本 v3.4 + 注入守护 + 激活码 |
 | `version.json` | 版本号 + 更新说明（客户端只比对 `version` 整数，当前 34） |
 | `mcoc_menu.js` | 注入脚本（Frida，设备端 `/data/local/tmp/mcoc_menu.js`，v3.4） |
 | `mcoc_watch.sh` | 注入守护（设备端 `/data/local/tmp/mcoc_watch.sh`） |
@@ -21,7 +21,7 @@ https://raw.githubusercontent.com/vitcdoomer/mcoc-mod/main/
 ## 安装（v3.0.0 起）
 
 1. 手机已 root（Magisk / KernelSU / APatch 均可，只要 `su` 可用），arm64-v8a，Android 10+
-2. 安装 `MCOC-helper-v3.0.1.apk`
+2. 安装 `MCOC-helper-v3.1.0.apk`
 3. 打开 App，在输入框填**激活码**，点「激活」
    - 一码一机；有效期 = 首次激活 + N 天（服务端计算）
    - 激活后台与 JJC 共用：`https://d.vitcgpto.dpdns.org/zhuanan/`

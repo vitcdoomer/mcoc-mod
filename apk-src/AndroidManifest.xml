@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.rea.mcocmod"
-    android:versionCode="21"
-    android:versionName="3.0.1">
+    android:versionCode="22"
+    android:versionName="3.1.0">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
@@ -16,7 +16,7 @@
     </queries>
 
     <application
-        android:label="MCOC辅助"
+        android:label="锤男辅助"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:debuggable="true"

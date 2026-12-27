@@ -28,7 +28,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * MCOC 辅助 · 一键安装 + 在线更新 + 激活码
+ * 锤男辅助（原 MCOC 辅助）· 一键安装 + 在线更新 + 激活码
  *
  * v3.0 改动：
  *   1. 激活码：接入「爪男竞技场」那套激活后台（License.java），一码一机、有效期首次激活后 N 天
@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
 
     /** 与远端 version.json 的 "version" 对齐（3.4 → 34） */
     private static final int HOOK_VERSION_INT = 34;
-    private static final String APP_VERSION = "3.0.1";
+    private static final String APP_VERSION = "3.1.0";
 
     private TextView status, verView, licView;
     private EditText codeInput;
@@ -70,7 +70,7 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(0xFF0F0A28);
 
         TextView title = new TextView(this);
-        title.setText("MCOC辅助");
+        title.setText("锤男辅助");
         title.setTextSize(24);
         title.setTextColor(0xFFF4C430);
         title.setGravity(Gravity.CENTER_HORIZONTAL);
