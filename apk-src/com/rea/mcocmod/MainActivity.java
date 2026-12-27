@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
 
     /** 与远端 version.json 的 "version" 对齐（3.4 → 34） */
     private static final int HOOK_VERSION_INT = 34;
-    private static final String APP_VERSION = "3.1.0";
+    private static final String APP_VERSION = "3.1.1";
 
     private TextView status, verView, licView;
     private EditText codeInput;
@@ -74,15 +74,9 @@ public class MainActivity extends Activity {
         title.setTextSize(24);
         title.setTextColor(0xFFF4C430);
         title.setGravity(Gravity.CENTER_HORIZONTAL);
+        title.setPadding(0, 0, 0, 18);
         root.addView(title);
 
-        TextView sub = new TextView(this);
-        sub.setText("一键安装 · 在线更新 · 悬浮倍率面板 · 激活码");
-        sub.setTextSize(12);
-        sub.setTextColor(0xFF8A86A8);
-        sub.setGravity(Gravity.CENTER_HORIZONTAL);
-        sub.setPadding(0, 6, 0, 20);
-        root.addView(sub);
 
         status = new TextView(this);
         status.setTextSize(12);
