@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
 
     /** 与远端 version.json 的 "version" 对齐（3.4 → 34） */
     private static final int HOOK_VERSION_INT = 34;
-    private static final String APP_VERSION = "3.1.1";
+    private static final String APP_VERSION = "3.1.2";
 
     private TextView status, verView, licView;
     private EditText codeInput;
@@ -256,7 +256,6 @@ public class MainActivity extends Activity {
                 sb.append(hasRoot ? "✅ Root：已获取" : "❌ Root：未获取（必须 root）").append("\n");
                 sb.append(overlay ? "✅ 悬浮窗：已授权" : "⚠️ 悬浮窗：未授权（安装时自动申请）").append("\n");
                 sb.append(installed ? "✅ 已安装（脚本 v" + localVer + "）" : "⚪ 尚未安装").append("\n");
-                sb.append(lic).append("\n");
                 sb.append(watcherAlive ? "✅ 注入守护：运行中" : "⚪ 注入守护：未运行").append("\n");
                 sb.append("🎮 游戏：" + gameStr + "\n");
                 sb.append("📱 " + Build.MANUFACTURER + " " + Build.MODEL + " · Android " + Build.VERSION.RELEASE + " · " + abi);
