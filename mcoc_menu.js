@@ -25,7 +25,7 @@
  *
  * 配置：/data/local/tmp/mcoc_cfg.txt   "atk=5.0 def=3.0 auto=0"
  */
-const VERSION = "3.4";
+const VERSION = "3.5"; // test version for online update
 const CFG_CANDIDATES = [
   "/data/local/tmp/mcoc_cfg.txt",
   "/sdcard/Android/data/com.kabam.marvelbattle/files/mcoc_cfg.txt",

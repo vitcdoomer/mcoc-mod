@@ -1,7 +1,7 @@
 {
-  "version": 34,
+  "version": 35,
   "updated": "2026-12-27",
-  "notes": "v3.4 hook: 自动战斗(原生/触摸)、偏移自愈、重复 hook 保护；客户端 v3.1.5: 隐藏「重新注入」按钮（安装锤男辅助已覆盖其作用）",
+  "notes": "v3.5 测试版：在线更新测试（仅脚本 VERSION 标记 3.4→3.5，功能同 v3.4）",
   "script": "mcoc_menu.js",
   "watcher": "mcoc_watch.sh",
   "apkName": "MCOC-helper-v3.1.5.apk",
