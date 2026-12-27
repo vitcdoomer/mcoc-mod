@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
 
     /** 与远端 version.json 的 "version" 对齐（3.4 → 34） */
     private static final int HOOK_VERSION_INT = 34;
-    private static final String APP_VERSION = "3.0.0";
+    private static final String APP_VERSION = "3.0.1";
 
     private TextView status, verView, licView;
     private EditText codeInput;
@@ -312,11 +312,10 @@ public class MainActivity extends Activity {
         if (!License.localValid(this)) { log("请先输入激活码并点「激活」"); return; }
         if (busy) return;
         busy = true; installBtn.setEnabled(false); logView.setText("");
-        log("开始一键安装…");
+        log("1. 开始一键安装");
         new Thread(new Runnable() {
             public void run() {
                 try {
-                    log("① 申请悬浮窗权限…");
                     if (!ensureOverlayPermission()) {
                         log("自动授权未成功，请在弹出的系统设置页打开「显示悬浮窗」后回来再点一次");
                         ui.post(new Runnable() {
@@ -330,9 +329,7 @@ public class MainActivity extends Activity {
                         });
                         return;
                     }
-                    log("   悬浮窗权限 OK");
 
-                    log("② 释放依赖到 /data/local/tmp …");
                     File inj = extract("frida_inject.bin", "frida-inject");
                     File js = extract("mcoc_menu.js", "mcoc_menu.js");
                     File watch = extract("mcoc_watch.sh", "mcoc_watch.sh");
@@ -346,30 +343,28 @@ public class MainActivity extends Activity {
                     sh("chmod 644 " + TMP + "/mcoc_menu.js");
                     sh("touch " + TMP + "/mcoc_hook.log; chmod 666 " + TMP + "/mcoc_hook.log");
 
-                    log("③ 申请电池优化白名单 / 允许后台运行…");
                     String pkg = getPackageName();
                     sh("dumpsys deviceidle whitelist +" + pkg + " >/dev/null 2>&1; true");
                     sh("cmd appops set " + pkg + " RUN_ANY_IN_BACKGROUND allow >/dev/null 2>&1; true");
                     sh("cmd appops set " + pkg + " RUN_IN_BACKGROUND allow >/dev/null 2>&1; true");
 
-                    log("④ 移除旧版 Magisk 模块（改走通用守护，激活门禁才可靠）…");
                     sh("rm -rf " + MODDIR + " 2>/dev/null; mv /data/adb/service.d/mcoc_sync.sh /data/adb/service.d/mcoc_sync.sh.disabled 2>/dev/null; true");
                     stopWatcher();
 
                     writeLocalVersion(HOOK_VERSION_INT);
 
-                    log("⑤ 启动注入守护…");
+                    log("2. 启动注入守护");
                     sh("nohup sh " + TMP + "/mcoc_watch.sh >/dev/null 2>&1 &");
                     Thread.sleep(1800);
                     String alive = sh("test -f " + WATCH_LOCK_PID + " && kill -0 $(cat " + WATCH_LOCK_PID + ") 2>/dev/null && echo ALIVE || echo DEAD");
-                    log(alive.contains("ALIVE") ? "   守护已启动" : "   守护启动失败（检查 root 授权）");
+                    log(alive.contains("ALIVE") ? "3. 守护已启动" : "守护启动失败（检查 root 授权）");
 
                     Thread.sleep(600);
                     Intent i = new Intent(MainActivity.this, FloatService.class);
                     startForegroundService(i);
-                    log("悬浮面板已启动");
+                    log("4. 面板已启动");
 
-                    log("\n安装完成 ✅\n开游戏即可生效；重启手机后由前台服务自动接管。");
+                    log("5. 安装完成");
                     ui.post(new Runnable() {
                         public void run() {
                             busy = false; installBtn.setEnabled(true);
